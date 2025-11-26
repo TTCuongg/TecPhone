@@ -29,4 +29,15 @@ public String getAddress() { return address; }
 public void setAddress(String address) { this.address = address; }
 public String getRole() { return role; }
 public void setRole(String role) { this.role = role; }
+
+
+
+private Double balance;
+
+public Double getBalance() { return balance; }
+public void setBalance(Double balance) { this.balance = balance; }
+
+
+
+
 }

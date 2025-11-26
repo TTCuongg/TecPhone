@@ -1,0 +1,113 @@
+/* ------------------------------
+   GENERAL PAGE STYLE
+------------------------------ */
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f7;
+    margin: 0;
+    padding: 0;
+}
+
+/* ------------------------------
+   ACCOUNT CONTAINER
+------------------------------ */
+.account-section {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.account-container {
+    width: 100%;
+    max-width: 650px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ------------------------------
+   TITLES
+------------------------------ */
+.account-container h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.account-container h2 {
+    font-size: 22px;
+    margin-top: 35px;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+/* ------------------------------
+   USER INFO BOX
+------------------------------ */
+.info-box {
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ebebeb;
+}
+
+.info-box p {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #444;
+}
+
+.balance-box {
+    margin-top: 20px;
+    padding: 18px;
+    background: #e7f5ff;
+    border-left: 4px solid #1990ff;
+    border-radius: 8px;
+}
+
+.money {
+    color: #0077ff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* ------------------------------
+   ADD MONEY FORM
+------------------------------ */
+.addmoney-form {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.addmoney-form input {
+    flex: 1;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.2s;
+}
+
+.addmoney-form input:focus {
+    border-color: #1990ff;
+    box-shadow: 0px 0px 4px rgba(25, 144, 255, 0.3);
+}
+
+.btn-submit {
+    padding: 12px 18px;
+    background: #1990ff;
+    color: #fff;
+    font-size: 15px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-submit:hover {
+    background: #0077e6;
+}
