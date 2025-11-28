@@ -19,13 +19,13 @@ import org.springframework.web.servlet.ModelAndView;
  * @author truon
  */
 public class HomeController {
-        @GetMapping({"/", "/trang-chu"})
-    public String home(Model model) {
-        model.addAttribute("message", "Xin chào Spring MVC!");
-        return "user/index"; // 
-    }
+//        @GetMapping({"/", "/trang-chu"})
+//    public String home(Model model) {
+//        model.addAttribute("message", "Xin chào Spring MVC!");
+//        return "user/index"; // 
+//    }
     
-        @GetMapping({"/trangchu"})
+        @GetMapping({"/", "/trangchu"})
     public String trangChu(Model model){
         model.addAttribute("message","Trang chủ");
         return "user/trangchu";
@@ -36,12 +36,12 @@ public class HomeController {
         model.addAttribute("message","Giới thiệu");
         return "user/gioithieu";
     }
-
-    @GetMapping({"/danhsachsanpham"})
-    public String tinTuc(Model model){
-        model.addAttribute("message","Đăng ký");
-        return "user/danhsachsanpham";
-    }
+//
+//    @GetMapping({"/danhsachsanpham"})
+//    public String tinTuc(Model model){
+//        model.addAttribute("message","Đăng ký");
+//        return "user/danhsachsanpham";
+//    }
       
     
     

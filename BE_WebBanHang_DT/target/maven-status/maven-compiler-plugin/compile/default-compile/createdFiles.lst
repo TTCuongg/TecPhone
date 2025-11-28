@@ -1,4 +1,10 @@
+com\tecphone\controller\CartController.class
+com\tecphone\entity\CartItem.class
+com\tecphone\dao\ProductDAO.class
+com\tecphone\entity\Product.class
 com\tecphone\dto\RegisterDTO.class
+com\tecphone\controller\ProductController.class
+com\tecphone\service\ProductService.class
 com\tecphone_HomeController\HomeController.class
 com\tecphone\dao\TestDAO.class
 com\tecphone\dao\UserDAO$UserRowMapper.class
@@ -8,5 +14,7 @@ com\tecphone\controller\UserController.class
 com\tecphone\mapper\UserMapper.class
 com\tecphone\dao\UserDAO.class
 com\tecphone\service\userService.class
+com\tecphone\mapper\ProductMapper.class
+com\tecphone\service\CartService.class
 com\mycompany\be_webbanhang_dt\resources\JakartaEE10Resource.class
 com\tecphone\entity\User.class
