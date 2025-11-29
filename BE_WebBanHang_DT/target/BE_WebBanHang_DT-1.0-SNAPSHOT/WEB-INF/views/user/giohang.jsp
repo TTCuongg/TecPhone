@@ -34,7 +34,8 @@
             <td>${item.value.product.price}₫</td>
 
             <td>
-                <form action="/giohang/update" method="post">
+<!--                <form action="/giohang/update" method="post">-->
+                    <form action="${pageContext.request.contextPath}/giohang/update" method="post">
                     <input type="hidden" name="productId" value="${item.value.product.productId}">
                     <input type="number" name="quantity" value="${item.value.quantity}" min="1">
                     <button type="submit">Cập nhật</button>
@@ -44,7 +45,8 @@
             <td>${item.value.totalPrice}₫</td>
 
             <td>
-                <a href="/giohang/remove?id=${item.value.product.productId}">❌</a>
+<!--            <a href="/giohang/remove?id=${item.value.product.productId}">❌</a>-->
+                <a href="${pageContext.request.contextPath}/giohang/remove?id=${item.value.product.productId}">❌</a>
             </td>
         </tr>
     </c:forEach>
@@ -52,6 +54,7 @@
 
 <h2>Tổng thanh toán: ${total}₫</h2>
 
-<a href="/thanhtoan" class="checkout-btn">Thanh toán</a>
+<!--<a href="/thanhtoan" class="checkout-btn">Thanh toán</a>-->
+<a href="${pageContext.request.contextPath}/thanhtoan" class="checkout-btn">Thanh toán</a>
 </c:if>
 

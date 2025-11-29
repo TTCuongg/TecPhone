@@ -34,10 +34,10 @@ public void setRole(String role) { this.role = role; }
 
 private Double balance;
 
-public Double getBalance() { return balance; }
-public void setBalance(Double balance) { this.balance = balance; }
-
-
-
-
+    public Double getBalance() {
+        return balance == null ? 0.0 : balance;
+    }
+    public void setBalance(Double balance) {
+        this.balance = balance;
+    }
 }

@@ -1,7 +1,7 @@
 package com.tecphone.entity;
 
 public class Product {
-
+    private String productName;
     private Integer productId;
     private String name;
     private Double price;
@@ -11,6 +11,10 @@ public class Product {
     private String description;
 
     // GETTERS - SETTERS
+    public String getProductName() {
+    return productName;
+    }
+
     public Integer getProductId() {
         return productId;
     }

@@ -21,6 +21,9 @@ public class UserMapper implements RowMapper<User> {
         user.setAddress(rs.getString("address"));
         user.setRole(rs.getString("role"));
 
+        Double balance = rs.getObject("balance") == null ? 0.0 : rs.getDouble("balance");
+        user.setBalance(balance);
+        
         return user;
     }
 }

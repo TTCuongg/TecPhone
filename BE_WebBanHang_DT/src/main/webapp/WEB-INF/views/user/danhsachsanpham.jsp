@@ -33,8 +33,7 @@
                     <h3 class="product-name">${p.name}</h3>
                     <p class="product-price">${p.price} VND</p>
 
-                    <a href="chitietsanpham/${p.productId}" class="btn-detail">Xem chi tiết</a>
-                </div>
+                    <a href="<c:url value="/chitietsanpham/${p.productId}" />" class="btn-detail">Xem chi tiết</a>                </div>
             </div>
         </c:forEach>
     </div>

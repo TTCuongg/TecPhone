@@ -67,25 +67,16 @@
     <nav>
         <div class="container">
             <ul class="nav-menu">
-                <li><a href="trangchu">Trang chủ</a></li>
-                <li><a href="gioithieu">Giới thiệu</a></li>
+                <li><a href="${pageContext.request.contextPath}/trangchu">Trang chủ</a></li>
+                <li><a href="${pageContext.request.contextPath}/gioithieu">Giới thiệu</a></li>
 
-                <li class="dropdown">
-                    <a href="danhsachsanpham">Sản phẩm ▾</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#">iPhone</a></li>
-                        <li><a href="#">Samsung</a></li>
-                        <li><a href="#">Xiaomi</a></li>
-                        <li><a href="#">Oppo</a></li>
-                        <li><a href="#">Realme</a></li>
-                    </ul>
-                </li>
+                <li><a href="${pageContext.request.contextPath}/danhsachsanpham">Sản phẩm ▾</a></li>
 
-                <li><a href="giohang">Giỏ hàng</a></li>
-                <li><a href="thanhtoan">Thanh toán</a></li>
-                <li><a href="vanchuyen">Vận chuyển</a></li>
-                <li><a href="tintuc">Tin tức</a></li>
-                <li><a href="lienhe">Liên hệ</a></li>
+                <li><a href="${pageContext.request.contextPath}/giohang">Giỏ hàng</a></li>
+                <li><a href="${pageContext.request.contextPath}/thanhtoan">Thanh toán</a></li>
+                <li><a href="${pageContext.request.contextPath}/vanchuyen">Vận chuyển</a></li>
+                <li><a href="${pageContext.request.contextPath}/tintuc">Tin tức</a></li>
+                <li><a href="${pageContext.request.contextPath}/lienhe">Liên hệ</a></li>
             </ul>
         </div>
     </nav>

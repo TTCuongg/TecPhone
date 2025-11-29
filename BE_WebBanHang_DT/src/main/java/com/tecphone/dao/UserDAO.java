@@ -67,6 +67,10 @@ public class UserDAO {
     u.setPhone(rs.getString("phone"));
     u.setAddress(rs.getString("address"));
     u.setRole(rs.getString("role"));
+    
+    Double balance = rs.getObject("balance") == null ? 0.0 : rs.getDouble("balance");
+    u.setBalance(balance);
+    
     return u;
     }
     }
