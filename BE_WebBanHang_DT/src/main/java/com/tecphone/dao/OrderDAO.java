@@ -12,16 +12,23 @@ public class OrderDAO {
     @Autowired
     private JdbcTemplate jdbc;
 
-    // Tạo order mới và trả về order_id
+    // Tạo order mới
     public int createOrder(Order order) {
-        String sql = "INSERT INTO orders (user_id, total_amount, status) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO orders (user_id, total_amount, status, shipping_type, shipping_fee) " +
+                     "VALUES (?, ?, ?, ?, ?)";
 
-        jdbc.update(sql, order.getUserId(), order.getTotalAmount(), order.getStatus());
+        jdbc.update(sql,
+                order.getUserId(),
+                order.getTotalAmount(),
+                order.getStatus(),
+                order.getShippingType(),
+                order.getShippingFee()
+        );
 
         return jdbc.queryForObject("SELECT LAST_INSERT_ID()", Integer.class);
     }
 
-    // Thêm item vào order_items
+    // Thêm sản phẩm vào order_items
     public void addOrderItem(OrderItem item) {
         String sql = "INSERT INTO order_items (order_id, product_id, quantity, price) " +
                      "VALUES (?, ?, ?, ?)";
@@ -32,5 +39,11 @@ public class OrderDAO {
                 item.getQuantity(),
                 item.getPrice()
         );
+    }
+
+    // Giảm số lượng sản phẩm trong kho
+    public void reduceProductQuantity(int productId, int qty) {
+        String sql = "UPDATE products SET quantity = quantity - ? WHERE product_id = ?";
+        jdbc.update(sql, qty, productId);
     }
 }

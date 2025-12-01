@@ -4,6 +4,7 @@ com\tecphone\service\ProductService.class
 com\tecphone\dao\OrderDAO.class
 com\tecphone\dao\UserDAO.class
 com\tecphone\service\userService.class
+com\tecphone\controller\VanchuyenController.class
 com\tecphone\entity\Order.class
 com\tecphone\controller\CartController.class
 com\tecphone\entity\CartItem.class

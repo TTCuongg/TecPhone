@@ -129,9 +129,11 @@
         Tổng thanh toán: <span style="color: #e63946;"><%= String.format("%,.0f₫", total) %></span>
     </div>
 
-    <form method="post" action="thanhtoan">
-        <button class="pay-btn" type="submit">Thanh toán ngay</button>
+    <form method="post" action="vanchuyen">
+        <input type="hidden" name="totalAmount" value="<%= total %>">
+        <button class="pay-btn" type="submit">Tiếp tục đến vận chuyển</button>
     </form>
+
 </div>
 
 

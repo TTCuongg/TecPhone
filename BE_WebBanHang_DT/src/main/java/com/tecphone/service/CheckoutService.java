@@ -20,29 +20,48 @@ public class CheckoutService {
     @Autowired
     private UserDAO userDAO;
 
-    public String checkout(User user, Map<Integer, CartItem> cart) {
+    public String checkout(User user, Map<Integer, CartItem> cart, String shippingType) {
 
         if (cart == null || cart.isEmpty()) {
             return "Giỏ hàng trống!";
         }
 
-        double total = cart.values().stream()
+        // Tính tổng giá các sản phẩm
+        double productTotal = cart.values().stream()
                 .mapToDouble(item -> item.getQuantity() * item.getProduct().getPrice())
                 .sum();
 
-        if (user.getBalance() < total) {
+        // Tính phí vận chuyển
+        double shippingFee = 0;
+        switch (shippingType) {
+            case "fast":
+                shippingFee = 50000;
+                break;
+            case "express":
+                shippingFee = 150000;
+                break;
+            default: // slow
+                shippingFee = 0;
+        }
+
+        double finalTotal = productTotal + shippingFee;
+
+        // Kiểm tra số dư
+        if (user.getBalance() < finalTotal) {
             return "Số dư tài khoản không đủ!";
         }
 
         // 1) Tạo đơn hàng
         Order order = new Order();
         order.setUserId(user.getUserId());
-        order.setTotalAmount(total);
+        order.setTotalAmount(finalTotal);
         order.setStatus("PAID");
+        order.setShippingType(shippingType);
+        order.setShippingFee(shippingFee);
 
         int orderId = orderDAO.createOrder(order);
 
-        // 2) Lưu từng item
+        // 2) Lưu từng sản phẩm
         for (CartItem ci : cart.values()) {
             OrderItem item = new OrderItem();
             item.setOrderId(orderId);
@@ -51,12 +70,19 @@ public class CheckoutService {
             item.setPrice(ci.getProduct().getPrice());
 
             orderDAO.addOrderItem(item);
+
+            // Trừ số lượng tồn kho
+            orderDAO.reduceProductQuantity(ci.getProduct().getProductId(), ci.getQuantity());
         }
 
         // 3) Trừ tiền user
-        double newBalance = user.getBalance() - total;
+        double newBalance = user.getBalance() - finalTotal;
         userDAO.updateBalance(user.getUserId(), newBalance);
 
-        return null; // OK
+        // Cập nhật lại session user
+        user.setBalance(newBalance);
+
+        return null; // thành công
     }
+
 }
