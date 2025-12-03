@@ -1,4 +1,4 @@
-<%-- 
+x<%-- 
     Document   : danhsachsanpham
     Created on : Nov 20, 2025, 3:53:32 PM
     Author     : truon
@@ -27,7 +27,8 @@
     <div class="product-grid">
         <c:forEach var="p" items="${products}">
             <div class="product-card">
-                <img src="/images/${p.image}" class="product-img">
+                <img src="${pageContext.request.contextPath}/assets/user/images/${p.image}" 
+                 class="product-img">
 
                 <div class="product-info">
                     <h3 class="product-name">${p.name}</h3>
